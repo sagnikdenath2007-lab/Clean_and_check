@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean-Check | Team Celexia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>Clean-Check</h1>
+        <p>Public Toilet Accessibility & Hygiene Monitoring</p>
+    </div>
+    <span class="tag">Team Celexia</span>
+</header>
+
+<nav class="navbar">
+    <button onclick="showScreen('home')">Home</button>
+    <button onclick="showScreen('checklist')">Development Checklist</button>
+    <button onclick="showScreen('general')">General User</button>
+    <button onclick="showScreen('accessibility')">Accessibility & Baby Care</button>
+    <button onclick="showScreen('staff')">Inspection Staff</button>
+    <button onclick="showScreen('supervisor')">Supervisor</button>
+</nav>
+
+<main class="container">
+
+<!-- HOME SCREEN -->
+<section id="home" class="screen active">
+
+    <div class="hero">
+        <p class="eyebrow">A Cleaner and More Accessible Tomorrow</p>
+        <h2>Welcome to Clean-Check</h2>
+        <p>
+            A digital prototype designed to improve public toilet hygiene,
+            accessibility, maintenance and complaint management.
+        </p>
+        <button class="primary" onclick="showScreen('general')">
+            Get Started
+        </button>
+    </div>
+
+    <h2 class="section-title">Choose Your User Interface</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>General User</h3>
+            <p>Report problems and track complaints.</p>
+            <button onclick="showScreen('general')">Open Screen</button>
+        </div>
+
+        <div class="card">
+            <h3>Accessibility & Baby Care</h3>
+            <p>Request accessible and baby-care facilities.</p>
+            <button onclick="showScreen('accessibility')">Open Screen</button>
+        </div>
+
+        <div class="card">
+            <h3>Inspection Staff</h3>
+            <p>Inspect hygiene and facility conditions.</p>
+            <button onclick="showScreen('staff')">Open Screen</button>
+        </div>
+
+        <div class="card">
+            <h3>Supervisor</h3>
+            <p>Manage complaints and update their status.</p>
+            <button onclick="showScreen('supervisor')">Open Screen</button>
+        </div>
+
+    </div>
+
+    <div class="stats">
+        <div><strong id="totalComplaints">0</strong><span>Total Complaints</span></div>
+        <div><strong id="pendingComplaints">0</strong><span>Pending</span></div>
+        <div><strong id="resolvedComplaints">0</strong><span>Resolved</span></div>
+    </div>
+
+</section>
+
+
+<!-- DEVELOPMENT CHECKLIST -->
+<section id="checklist" class="screen">
+
+    <h2>Project Development Checklist</h2>
+    <p class="muted">
+        Requirements considered during the design, development and
+        testing of the Clean-Check prototype.
+    </p>
+
+    <div class="panel">
+        <h3>Development Progress</h3>
+
+        <div class="progress-track">
+            <div id="checklistProgressBar" class="progress-fill"></div>
+        </div>
+
+        <p id="checklistProgressText">0% Completed (0/24)</p>
+
+        <button type="button" onclick="resetChecklist()">
+            Reset Checklist
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>1. User Requirements</h3>
+        <div class="development-checks">
+            <label><input type="checkbox" class="development-check"> General user interface</label>
+            <label><input type="checkbox" class="development-check"> Accessibility user requirements</label>
+            <label><input type="checkbox" class="development-check"> Baby-care requirements</label>
+            <label><input type="checkbox" class="development-check"> Supervisor interface</label>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>2. Hygiene and Inspection Requirements</h3>
+        <div class="development-checks">
+            <label><input type="checkbox" class="development-check"> Cleanliness monitoring</label>
+            <label><input type="checkbox" class="development-check"> Water and flush availability</label>
+            <label><input type="checkbox" class="development-check"> Lighting and soap availability</label>
+            <label><input type="checkbox" class="development-check"> Inspection checklist and remarks</label>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>3. Accessibility and Baby-care Requirements</h3>
+        <div class="development-checks">
+            <label><input type="checkbox" class="development-check"> Accessible toilet cubicle</label>
+            <label><input type="checkbox" class="development-check"> Wheelchair ramp and wider entrance</label>
+            <label><input type="checkbox" class="development-check"> Grab bars and non-slip flooring</label>
+            <label><input type="checkbox" class="development-check"> Baby changing and diaper disposal facilities</label>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>4. Complaint Management Requirements</h3>
+        <div class="development-checks">
+            <label><input type="checkbox" class="development-check"> Complaint submission</label>
+            <label><input type="checkbox" class="development-check"> GPS location capture</label>
+            <label><input type="checkbox" class="development-check"> Supervisor complaint dashboard</label>
+            <label><input type="checkbox" class="development-check"> Pending, In Progress and Resolved status</label>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>5. Testing and Demonstration</h3>
+        <div class="development-checks">
+            <label><input type="checkbox" class="development-check"> Test all user screens</label>
+            <label><input type="checkbox" class="development-check"> Test GPS permission denied scenario</label>
+            <label><input type="checkbox" class="development-check"> Test complaint status updates</label>
+            <label><input type="checkbox" class="development-check"> Prepare screen recording</label>
+        </div>
+    </div>
+
+    <p class="muted">
+        Tick each requirement only after your team has verified it.
+    </p>
+
+</section>
+
+
+<!-- GENERAL USER SCREEN -->
+<section id="general" class="screen">
+
+    <h2>General User Dashboard</h2>
+    <p class="muted">Report problems at public toilets.</p>
+
+    <form id="generalForm" class="panel">
+
+        <label>Complaint Category</label>
+        <select id="generalCategory" required>
+            <option value="">Select a category</option>
+            <option>Unclean toilet</option>
+            <option>Bad odour</option>
+            <option>Water unavailable</option>
+            <option>Flush not working</option>
+            <option>Lighting problem</option>
+            <option>Staff behaviour</option>
+            <option>Other</option>
+        </select>
+
+        <label>Public Toilet Location</label>
+        <input id="generalLocation" placeholder="Enter toilet location" required>
+
+        <label>Describe the Problem</label>
+        <textarea id="generalDescription" rows="4"
+            placeholder="Explain the problem..." required></textarea>
+
+        <div class="location-row">
+            <button type="button" onclick="getGPS('general')">
+                Capture GPS Location
+            </button>
+            <span id="generalGPSMessage" class="muted">GPS not captured</span>
+        </div>
+
+        <input type="hidden" id="generalLatitude">
+        <input type="hidden" id="generalLongitude">
+
+        <label class="checkline">
+            <input type="checkbox" id="generalConsent">
+            I agree to share the information entered in this form.
+        </label>
+
+        <button type="submit" class="primary">Submit Complaint</button>
+        <p id="generalMessage" class="message"></p>
+
+    </form>
+
+    <div class="panel">
+        <h3>Track Your Complaints</h3>
+        <div id="generalHistory"></div>
+    </div>
+
+</section>
+
+
+<!-- ACCESSIBILITY AND BABY CARE -->
+<section id="accessibility" class="screen">
+
+    <h2>Accessibility & Baby-care Facilities</h2>
+    <p class="muted">
+        Select the facilities required at the public toilet.
+    </p>
+
+    <form id="accessForm" class="panel">
+
+        <label>Public Toilet Location</label>
+        <input id="accessLocation" placeholder="Enter toilet location" required>
+
+        <h3>Optional User Information</h3>
+
+        <label>Age Group</label>
+        <select id="accessAge">
+            <option value="">Prefer not to say</option>
+            <option>Below 18</option>
+            <option>18–30</option>
+            <option>31–50</option>
+            <option>Above 50</option>
+        </select>
+
+        <label>Gender (Optional)</label>
+        <select id="accessGender">
+            <option value="">Prefer not to say</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Pregnancy Status (Optional)</label>
+        <select id="pregnancy">
+            <option value="">Prefer not to say</option>
+            <option>Pregnant</option>
+            <option>Not pregnant</option>
+        </select>
+
+        <label>Toilet Preference</label>
+        <select id="toiletPreference">
+            <option value="">No preference</option>
+            <option>Indian-style</option>
+            <option>Western-style</option>
+        </select>
+
+        <h3>Baby-care Requirements</h3>
+
+        <div class="check-grid">
+            <label><input type="checkbox" name="babyNeeds" value="Baby changing station"> Baby changing station</label>
+            <label><input type="checkbox" name="babyNeeds" value="Diaper disposal bin"> Diaper disposal bin</label>
+            <label><input type="checkbox" name="babyNeeds" value="Safe baby seat"> Safe baby seat</label>
+            <label><input type="checkbox" name="babyNeeds" value="Feeding and nursing space"> Feeding and nursing space</label>
+            <label><input type="checkbox" name="babyNeeds" value="Clean water and handwashing"> Clean water and handwashing</label>
+        </div>
+
+        <h3>Accessibility Requirements</h3>
+
+        <div class="check-grid">
+            <label><input type="checkbox" name="accessNeeds" value="Accessible toilet cubicle"> Accessible toilet cubicle</label>
+            <label><input type="checkbox" name="accessNeeds" value="Wheelchair ramp"> Wheelchair ramp</label>
+            <label><input type="checkbox" name="accessNeeds" value="Wider entrance and door"> Wider entrance and door</label>
+            <label><input type="checkbox" name="accessNeeds" value="Grab bars and handrails"> Grab bars and handrails</label>
+            <label><input type="checkbox" name="accessNeeds" value="Wheelchair turning space"> Wheelchair turning space</label>
+            <label><input type="checkbox" name="accessNeeds" value="Non-slip flooring"> Non-slip flooring</label>
+            <label><input type="checkbox" name="accessNeeds" value="Accessible washbasin"> Accessible washbasin</label>
+            <label><input type="checkbox" name="accessNeeds" value="Emergency assistance"> Emergency assistance</label>
+            <label><input type="checkbox" name="accessNeeds" value="Clear accessibility signage"> Clear accessibility signage</label>
+        </div>
+
+        <label class="checkline">
+            <input type="checkbox" id="accessConsent">
+            I consent to sharing my optional personal information.
+        </label>
+
+        <button type="submit" class="primary">Submit Facility Request</button>
+        <p id="accessMessage" class="message"></p>
+
+    </form>
+
+    <div class="panel">
+        <h3>My Facility Requests</h3>
+        <div id="accessHistory"></div>
+    </div>
+
+</section>
+
+
+<!-- INSPECTION STAFF SCREEN -->
+<section id="staff" class="screen">
+
+    <h2>Cleaning & Inspection Staff</h2>
+    <p class="muted">Complete the public toilet inspection checklist.</p>
+
+    <form id="inspectionForm" class="panel">
+
+        <label>Toilet Location</label>
+        <input id="inspectionLocation" required placeholder="Enter toilet location">
+
+        <h3>Inspection Checklist</h3>
+
+        <div class="check-grid">
+            <label><input type="checkbox" name="inspection" value="Clean floor"> Clean floor</label>
+            <label><input type="checkbox" name="inspection" value="Water available"> Water available</label>
+            <label><input type="checkbox" name="inspection" value="Flush working"> Flush working</label>
+            <label><input type="checkbox" name="inspection" value="Proper lighting"> Proper lighting</label>
+            <label><input type="checkbox" name="inspection" value="Soap available"> Soap available</label>
+            <label><input type="checkbox" name="inspection" value="Baby station maintained"> Baby station maintained</label>
+            <label><input type="checkbox" name="inspection" value="Accessible toilet available"> Accessible toilet available</label>
+            <label><input type="checkbox" name="inspection" value="Ramp available"> Ramp available</label>
+            <label><input type="checkbox" name="inspection" value="Grab bars available"> Grab bars available</label>
+        </div>
+
+        <label>Additional Inspection Remarks</label>
+        <textarea id="inspectionRemarks" rows="3"
+            placeholder="Mention any maintenance issue..."></textarea>
+
+        <button type="submit" class="primary">Save Inspection</button>
+        <p id="inspectionMessage" class="message"></p>
+
+    </form>
+
+    <div class="panel">
+        <h3>Previous Inspections</h3>
+        <div id="inspectionHistory"></div>
+    </div>
+
+</section>
+
+
+<!-- SUPERVISOR SCREEN -->
+<section id="supervisor" class="screen">
+
+    <h2>Supervisor Dashboard</h2>
+    <p class="muted">Review complaints and manage their status.</p>
+
+    <div class="stats">
+        <div><strong id="supervisorTotal">0</strong><span>Total</span></div>
+        <div><strong id="supervisorPending">0</strong><span>Pending</span></div>
+        <div><strong id="supervisorProgress">0</strong><span>In Progress</span></div>
+        <div><strong id="supervisorResolved">0</strong><span>Resolved</span></div>
+    </div>
+
+    <div id="supervisorComplaints"></div>
+
+    <div class="panel">
+        <h3>Supervisor Contact</h3>
+        <p>Name: Public Toilet Supervisor</p>
+        <p>Contact: Add authorised contact details here.</p>
+        <p class="muted">
+            Demonstration contact section. Configure a real contact only
+            with the responsible person's permission.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>Clean-Check | Team Celexia | Design Thinking Assignment 6</p>
+    <p>Techno Main Salt Lake | CSE (AI & ML)</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
